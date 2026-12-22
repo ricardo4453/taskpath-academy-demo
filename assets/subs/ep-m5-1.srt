@@ -1,0 +1,39 @@
+1
+00:00:03,200 --> 00:00:06,500
+In this lesson, you’ll create your first short link.
+
+2
+00:00:06,600 --> 00:00:10,000
+Open the Member Center and go to Tools → Short Links.
+
+3
+00:00:10,100 --> 00:00:13,000
+Paste the page you want to share, then add a clear title.
+
+4
+00:00:13,100 --> 00:00:16,800
+API keys and account details stay private — we blur them in every recording.
+
+5
+00:00:16,900 --> 00:00:20,000
+Click Create. The system records one shortlink_create task.
+
+6
+00:00:20,100 --> 00:00:23,000
+Creating the same link twice will not be counted twice.
+
+7
+00:00:23,100 --> 00:00:26,800
+Share your link where your audience expects it — never spam.
+
+8
+00:00:26,900 --> 00:00:30,400
+Ad revenue depends on genuine visits and the platform’s rules.
+
+9
+00:00:30,500 --> 00:00:32,900
+Earnings are not guaranteed.
+
+10
+00:00:33,200 --> 00:00:37,800
+Tap “Go Complete Task” to unlock the next lesson.

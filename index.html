@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TaskPath Academy — Member Task Course · Concept Demo</title>
+<meta name="description" content="Concept demo: 34-episode member task video course with watch + task unlock logic, Central DB idempotency, paid-module paywall and compliance review.">
+<meta name="theme-color" content="#04060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2304060b'/%3E%3Cpath d='M18 40 L30 22 L38 34 L46 24' stroke='%2322e3a5' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10v-6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cc" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10.2a2.6 2.6 0 1 0 0 3.6M17.5 10.2a2.6 2.6 0 1 0 0 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="currentColor"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="loader" id="loader">
+  <div class="loader__mark"><svg viewBox="0 0 64 64"><path d="M14 42 L28 22 L38 36 L50 20" /></svg></div>
+  <div class="loader__txt">TaskPath Academy</div>
+  <div class="loader__bar"><i></i></div>
+</div>
+
+<div class="noise" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============================================================ NAV -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand__mark"><svg viewBox="0 0 64 64"><path d="M14 42 L28 22 L38 36 L50 20"/></svg></span>
+    <span class="brand__name">TaskPath<b>Academy</b></span>
+    <span class="brand__tag">concept demo</span>
+  </a>
+  <nav class="nav__links">
+    <a href="#films">Course</a>
+    <a href="#course">Live player</a>
+    <a href="#db">Central DB</a>
+    <a href="#paywall">Paywall</a>
+    <a href="#compliance">Compliance</a>
+    <a href="#roadmap">Milestones</a>
+  </nav>
+  <div class="tier" role="group" aria-label="Test account">
+    <span class="tier__lbl">Test account</span>
+    <button class="tier__btn" data-tier="free">Free</button>
+    <button class="tier__btn" data-tier="paid"><svg><use href="#i-crown"/></svg>Paid</button>
+    <i class="tier__pill"></i>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ HERO -->
+<section class="hero" id="top">
+  <video class="hero__bg" src="assets/video/26778.mp4" autoplay muted loop playsinline preload="auto" poster="assets/poster/26778.jpg"></video>
+  <div class="hero__shade"></div>
+  <canvas class="hero__3d" id="hero3d"></canvas>
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <div class="eyebrow"><span class="dot"></span> Member task training · 10 modules · 34 episodes</div>
+      <h1 class="hero__title">
+        <span class="line"><span>Watch the lesson.</span></span>
+        <span class="line"><span>Complete the <em>task</em>.</span></span>
+        <span class="line"><span class="grad">Unlock what's next.</span></span>
+      </h1>
+      <p class="hero__lead">A video course wired into your <b>Central DB task system</b>. Each lesson unlocks only after the video is watched <i>and</i> the real task is recorded. Every reward is written exactly once.</p>
+      <div class="hero__cta">
+        <a href="#course" class="btn btn--primary"><svg><use href="#i-play"/></svg>Try the live player</a>
+        <a href="#db" class="btn btn--ghost"><svg><use href="#i-db"/></svg>Central DB console</a>
+      </div>
+      <div class="hero__stats">
+        <div><b data-count="34">0</b><span>episodes</span></div>
+        <div><b data-count="16">0</b><span>task types</span></div>
+        <div><b data-count="8">0</b><span>milestones</span></div>
+        <div><b>0</b><span>duplicate rewards</span></div>
+      </div>
+    </div>
+
+    <div class="hero__device" id="heroDevice">
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <video src="assets/video/43270.mp4" autoplay muted loop playsinline poster="assets/poster/43270.jpg"></video>
+        <div class="phone__ui">
+          <div class="phone__top"><span>M3 · EP2</span><span class="chip chip--em">daily_qa</span></div>
+          <div class="phone__bottom">
+            <div class="phone__title">Writing helpful answers</div>
+            <div class="phone__bar"><i></i></div>
+            <button class="phone__btn">Go Complete Task <svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc1"><svg><use href="#i-check"/></svg><div><b>daily_qa recorded</b><span>+10 EW · reward_id rw_1042</span></div></div>
+      <div class="float-card fc2"><svg><use href="#i-shield"/></svg><div><b>Duplicate blocked</b><span>idempotent replay · no new reward</span></div></div>
+      <div class="float-card fc3"><svg><use href="#i-bolt"/></svg><div><b>EP3 unlocked</b><span>video ✓ · task ✓</span></div></div>
+    </div>
+  </div>
+  <a href="#films" class="scroll-hint"><span></span>scroll</a>
+</section>
+
+<!-- ============================================================ MARQUEE -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+<!-- ============================================================ 3D FILM RING -->
+<section class="films" id="films">
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-film"/></svg> The course</div>
+    <h2>10 modules. One clear path.</h2>
+    <p>Modules 1–8, a summary and the tool closed-loop module. Drag the reel or click a module to open it in the player.</p>
+  </div>
+  <div class="ring-stage" id="ringStage">
+    <div class="ring" id="ring"></div>
+    <div class="ring-floor"></div>
+  </div>
+  <div class="module-grid" id="moduleGrid"></div>
+</section>
+
+<!-- ============================================================ FLOW -->
+<section class="flow" id="flow">
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-bolt"/></svg> Unlock logic</div>
+    <h2>Watch + task → unlock. Checked on the server.</h2>
+  </div>
+  <div class="flow__steps">
+    <div class="flow-step reveal tilt">
+      <div class="flow-step__n">01</div>
+      <img src="assets/img/m9.jpg" alt="" loading="lazy">
+      <h3>Watch ≥ 90%</h3>
+      <p>The player reports which seconds were actually watched. Skipping ahead doesn't count toward completion.</p>
+      <code>video_completed = watched ≥ 0.9</code>
+    </div>
+    <div class="flow-step reveal tilt">
+      <div class="flow-step__n">02</div>
+      <img src="assets/img/m5.jpg" alt="" loading="lazy">
+      <h3>Complete the real task</h3>
+      <p>The "Go Complete Task" button calls the Central DB with an idempotency key, and the reward is written once.</p>
+      <code>POST /tasks/complete → 201</code>
+    </div>
+    <div class="flow-step reveal tilt">
+      <div class="flow-step__n">03</div>
+      <img src="assets/img/m10.jpg" alt="" loading="lazy">
+      <h3>Next lesson unlocks</h3>
+      <p>Progress is shown in the Member Center. Paid-only Module 6 is skipped on the free path, where only a preview is available.</p>
+      <code>unlock(next) ⇐ video ✓ ∧ task ✓</code>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COURSE PLAYER -->
+<section class="course" id="course">
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-play"/></svg> Live course player</div>
+    <h2>Try it: play a lesson, then complete the task.</h2>
+    <p>This demo starts at <b>Module 5</b>, as if Modules 1–4 were already done. <b>M5 EP1</b> and <b>M6 EP1</b> are fully produced sample episodes (1080p30, hard subtitles + SRT, 3s intro / 5s outro). Switch the test account at the top to compare Free and Paid.</p>
+  </div>
+
+  <div class="app" id="app">
+    <aside class="app__side">
+      <div class="member">
+        <div class="member__avatar" id="memAvatar">TF</div>
+        <div class="member__meta">
+          <b id="memName">test_free_01</b>
+          <span id="memId">user_id u_free_1001</span>
+        </div>
+        <div class="ring-prog" id="memRing"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="18" class="ring-prog__v"/></svg><span id="memPct">0%</span></div>
+      </div>
+      <div class="member__bal">
+        <div><span>EW points</span><b id="balEW">0</b></div>
+        <div><span>ART</span><b id="balART">0</b></div>
+        <div><span>Lessons</span><b id="memDone">0/34</b></div>
+      </div>
+      <div class="curriculum" id="curriculum"></div>
+      <div class="qa">
+        <label class="switch"><input type="checkbox" id="qaUnlock"><i></i><span>QA mode: unlock all lessons (testing only)</span></label>
+        <button class="link-btn" id="resetDemo"><svg><use href="#i-reset"/></svg>Reset demo data</button>
+      </div>
+    </aside>
+
+    <div class="app__main">
+      <div class="player" id="player">
+        <video id="video" playsinline preload="metadata" crossorigin="anonymous"></video>
+        <div class="player__intro" id="playerIntro">
+          <span id="piModule">Module 5 · Episode 1</span>
+          <b id="piTitle">Create your first short link</b>
+        </div>
+        <button class="player__big" id="bigPlay" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+        <div class="player__toast" id="playerToast"></div>
+        <div class="paywall" id="paywallOverlay">
+          <div class="paywall__card">
+            <svg class="paywall__ico"><use href="#i-crown"/></svg>
+            <h3>Preview ended</h3>
+            <p>Module 6 is <b>paid-exclusive</b>. Free members can watch the first <b id="pwSecs">30</b> seconds only, and this module's tasks can't be triggered.</p>
+            <div class="paywall__facts">
+              <span><svg><use href="#i-shield"/></svg>Full stream uses a signed URL, issued only to paid accounts</span>
+              <span><svg><use href="#i-db"/></svg>Task API returns <code>403 tier_required</code></span>
+            </div>
+            <button class="btn btn--gold" data-tier-switch="paid"><svg><use href="#i-crown"/></svg>Switch to paid test account</button>
+          </div>
+        </div>
+        <div class="controls" id="controls">
+          <button class="ctl" id="ctlPlay" aria-label="Play/pause"><svg><use href="#i-play"/></svg></button>
+          <span class="ctl__time" id="ctlTime">0:00 / 0:00</span>
+          <div class="seek" id="seek">
+            <div class="seek__watched" id="seekWatched"></div>
+            <div class="seek__preview" id="seekPreview"></div>
+            <div class="seek__cur" id="seekCur"></div>
+            <div class="seek__knob" id="seekKnob"></div>
+          </div>
+          <button class="ctl" id="ctlCC" aria-label="Subtitles"><svg><use href="#i-cc"/></svg></button>
+          <button class="ctl" id="ctlFull" aria-label="Fullscreen"><svg><use href="#i-expand"/></svg></button>
+        </div>
+      </div>
+
+      <div class="lesson">
+        <div class="lesson__head">
+          <div>
+            <div class="lesson__crumb" id="lessonCrumb">Module 5 · Short Links — Ad Revenue Sharing</div>
+            <h3 id="lessonTitle">Create your first short link</h3>
+            <div class="lesson__chips" id="lessonChips"></div>
+          </div>
+          <div class="lesson__dl" id="lessonDl"></div>
+        </div>
+
+        <div class="checklist">
+          <div class="check" id="chkVideo">
+            <div class="check__ico"><svg><use href="#i-play"/></svg></div>
+            <div class="check__body"><b>Watch the lesson</b><span id="chkVideoTxt">0% watched · needs 90%</span><div class="mini-bar"><i id="chkVideoBar"></i></div></div>
+          </div>
+          <div class="check" id="chkTask">
+            <div class="check__ico"><svg><use href="#i-db"/></svg></div>
+            <div class="check__body"><b>Complete the task</b><span id="chkTaskTxt">—</span></div>
+          </div>
+          <div class="check" id="chkNext">
+            <div class="check__ico"><svg><use href="#i-lock"/></svg></div>
+            <div class="check__body"><b>Next lesson</b><span id="chkNextTxt">Locked</span></div>
+          </div>
+        </div>
+
+        <div class="lesson__actions">
+          <button class="btn btn--primary btn--lg" id="goTask" disabled><svg><use href="#i-arrow"/></svg><span>Go Complete Task</span></button>
+          <button class="btn btn--ghost" id="nextLesson" disabled>Next lesson <svg><use href="#i-arrow"/></svg></button>
+          <button class="link-btn qa-only" id="qaWatched" title="Testing shortcut — not in production">QA: mark video watched</button>
+        </div>
+
+        <div class="apiview">
+          <div class="apiview__head"><span><svg><use href="#i-db"/></svg> Last Central DB call</span><em id="apiStatus">idle</em></div>
+          <pre id="apiReq">// The request and response appear here after you submit a task.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CENTRAL DB -->
+<section class="db" id="db">
+  <div class="db__bg" style="background-image:url(assets/img/servers.jpg)"></div>
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-db"/></svg> Central DB integration · M6</div>
+    <h2>Rewards written once. Reconciliation gap: zero.</h2>
+    <p>Run the same tests the acceptance criteria ask for. Every test sends real requests to the same simulated task service the player uses.</p>
+  </div>
+
+  <div class="metrics" id="metrics"></div>
+
+  <div class="db__grid">
+    <div class="panel tests">
+      <div class="panel__head"><b>Acceptance tests</b><span>test account: <i id="dbUser">u_free_1001</i></span></div>
+      <div class="test" data-test="idem">
+        <div><b>Idempotency stress test</b><p>50 identical requests at the same moment, with the same <code>idempotency_key</code>.</p></div>
+        <button class="btn btn--sm">Run ×50</button>
+        <div class="test__out"></div>
+      </div>
+      <div class="test" data-test="resource">
+        <div><b>Same card counted once</b><p>Same <code>card_id</code>, new idempotency key, as if the member retries from another device.</p></div>
+        <button class="btn btn--sm">Run</button>
+        <div class="test__out"></div>
+      </div>
+      <div class="test" data-test="limit">
+        <div><b>Daily limit</b><p>12 different QR codes in one day; the <code>qr_generate</code> limit is 10.</p></div>
+        <button class="btn btn--sm">Run ×12</button>
+        <div class="test__out"></div>
+      </div>
+      <div class="test" data-test="topic">
+        <div><b>topic_id task chain</b><p>Pick topic → trend short link → card, all linked by <code>topic_id</code>. Then try a fake topic.</p></div>
+        <button class="btn btn--sm">Run chain</button>
+        <div class="test__out"><div class="chain" id="chain"></div></div>
+      </div>
+      <div class="test" data-test="paywall">
+        <div><b>Paywall check</b><p><code>trend_review</code> from the free account, then from the paid account.</p></div>
+        <button class="btn btn--sm">Run</button>
+        <div class="test__out"></div>
+      </div>
+    </div>
+
+    <div class="panel term">
+      <div class="panel__head"><b>Request log</b><span class="live"><i></i>live</span></div>
+      <div class="term__body" id="termLog"></div>
+    </div>
+
+    <div class="panel recon">
+      <div class="panel__head"><b>Reconciliation report</b><button class="link-btn" id="reconRun">Re-run</button></div>
+      <div id="reconBody"></div>
+    </div>
+
+    <div class="panel sql">
+      <div class="panel__head"><b>How it's enforced</b><span>PostgreSQL syntax, adapted to your DB engine</span></div>
+<pre><code><span class="k">CREATE TABLE</span> task_reward_ledger (
+  id              <span class="t">BIGSERIAL PRIMARY KEY</span>,
+  user_id         <span class="t">BIGINT NOT NULL</span>,
+  task_type       <span class="t">TEXT NOT NULL</span>,
+  biz_date        <span class="t">DATE NOT NULL</span>,   <span class="c">-- Asia/Bangkok business day</span>
+  idempotency_key <span class="t">TEXT NOT NULL</span>,
+  resource_id     <span class="t">TEXT</span>,            <span class="c">-- card / short link / code</span>
+  topic_id        <span class="t">TEXT REFERENCES</span> trend_topics(id),
+  reward_unit     <span class="t">TEXT</span>, reward_amount <span class="t">NUMERIC(18,4)</span>,
+  <span class="k">UNIQUE</span> (user_id, task_type, biz_date, idempotency_key)
+);
+<span class="k">CREATE UNIQUE INDEX</span> uq_resource_once
+  <span class="k">ON</span> task_reward_ledger (task_type, resource_id)
+  <span class="k">WHERE</span> resource_id <span class="k">IS NOT NULL</span>;
+
+<span class="c">-- daily limit: atomic, no read-then-write race</span>
+<span class="k">INSERT INTO</span> task_daily_counter <span class="k">AS</span> c (user_id, task_type, biz_date, n)
+<span class="k">VALUES</span> ($1, $2, $3, 1)
+<span class="k">ON CONFLICT</span> (user_id, task_type, biz_date)
+<span class="k">DO UPDATE SET</span> n = c.n + 1 <span class="k">WHERE</span> c.n &lt; $limit
+<span class="k">RETURNING</span> n;   <span class="c">-- no row ⇒ 429 daily_limit_reached</span></code></pre>
+    </div>
+
+    <div class="panel ledger">
+      <div class="panel__head"><b>Reward ledger</b><span id="ledgerCount">0 rows</span></div>
+      <div class="table-wrap"><table><thead><tr><th>reward_id</th><th>user_id</th><th>task_type</th><th>biz_date</th><th>idempotency_key</th><th>resource / topic</th><th>reward</th></tr></thead><tbody id="ledgerBody"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PAYWALL -->
+<section class="pw" id="paywall">
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-crown"/></svg> Paid-exclusive Module 6 · M4</div>
+    <h2>Two test accounts. Different results you can reproduce.</h2>
+  </div>
+  <div class="pw__grid">
+    <div class="pw-card reveal tilt">
+      <div class="pw-card__media"><video src="assets/video/9607.mp4" muted loop playsinline preload="none" data-lazyplay poster="assets/poster/9607.jpg"></video><span class="tag">FREE · test_free_01</span></div>
+      <ul>
+        <li class="no"><svg><use href="#i-eye"/></svg>Module 6: first 30 seconds only</li>
+        <li class="no"><svg><use href="#i-lock"/></svg>Full stream URL never sent to this account</li>
+        <li class="no"><svg><use href="#i-db"/></svg>Trend tasks → <code>403 tier_required</code></li>
+        <li class="ok"><svg><use href="#i-check"/></svg>All other modules work normally</li>
+      </ul>
+      <button class="btn btn--ghost" data-open="m6e1" data-as="free">Open M6 EP1 as Free</button>
+    </div>
+    <div class="pw-card pw-card--paid reveal tilt">
+      <div class="pw-card__media"><video src="assets/video/47214.mp4" muted loop playsinline preload="none" data-lazyplay poster="assets/poster/47214.jpg"></video><span class="tag tag--gold"><svg><use href="#i-crown"/></svg>PAID · test_paid_01</span></div>
+      <ul>
+        <li class="ok"><svg><use href="#i-check"/></svg>Full playback, all 5 episodes</li>
+        <li class="ok"><svg><use href="#i-shield"/></svg>Short-lived signed URL, re-issued per session</li>
+        <li class="ok"><svg><use href="#i-db"/></svg>trend_review · topic_pick · longtail · shortlink · review_back</li>
+        <li class="ok"><svg><use href="#i-check"/></svg>The membership check also runs in the task API</li>
+      </ul>
+      <button class="btn btn--gold" data-open="m6e1" data-as="paid">Open M6 EP1 as Paid</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COMPLIANCE -->
+<section class="comp" id="compliance">
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-shield"/></svg> Compliance-first · M1 &amp; M8</div>
+    <h2>Every script goes through the term list.</h2>
+    <p>Type or paste marketing copy below. Prohibited claims are highlighted, and required risk disclosures are added automatically.</p>
+  </div>
+  <div class="comp__grid">
+    <div class="panel">
+      <div class="panel__head"><b>Draft copy</b><button class="link-btn" id="compSample">Load risky sample</button></div>
+      <textarea id="compInput" spellcheck="false">Join now for guaranteed returns! Zero-effort passive income — just click ads and get rich. Our managed service grows your referral team risk-free, and ad revenue sharing pays every day.</textarea>
+      <div class="comp__hl" id="compHl"></div>
+    </div>
+    <div class="panel">
+      <div class="panel__head"><b>Review result</b><span id="compScore"></span></div>
+      <div id="compIssues"></div>
+      <div class="comp__rewrite"><span>Compliant rewrite</span><p id="compRewrite"></p></div>
+      <div id="compDisc"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRODUCTION -->
+<section class="prod" id="production">
+  <div class="prod__media reveal">
+    <img src="assets/img/edit.jpg" alt="Video editing timeline" loading="lazy">
+    <div class="prod__badge"><b>1920×1080</b><span>30 fps · H.264</span></div>
+  </div>
+  <div class="prod__copy">
+    <div class="kicker reveal"><svg><use href="#i-film"/></svg> Production standard · M2–M5</div>
+    <h2 class="reveal">Every episode, the same standard.</h2>
+    <ul class="spec reveal">
+      <li><b>3 s</b><span>Same intro on every episode</span></li>
+      <li><b>5 s</b><span>End card with the "Go Complete Task" step + task_type</span></li>
+      <li><b>≥ 99%</b><span>Hard subtitles + SRT, checked line by line against the script</span></li>
+      <li><b>0</b><span>Real keys or user data: test accounts and blur only</span></li>
+    </ul>
+    <div class="samples reveal">
+      <button class="sample" data-open="m5e1"><img src="assets/poster/ep-m5-1.jpg" alt=""><span><b>M5 · EP1</b> Create your first short link<em>38 s · free</em></span><svg><use href="#i-play"/></svg></button>
+      <button class="sample" data-open="m6e1"><img src="assets/poster/ep-m6-1.jpg" alt=""><span><b>M6 · EP1</b> Browse trending searches<em>48 s · paid</em></span><svg><use href="#i-play"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ROADMAP -->
+<section class="road" id="roadmap">
+  <div class="section-head reveal">
+    <div class="kicker"><svg><use href="#i-check"/></svg> Delivery plan</div>
+    <h2>8 milestones. Each one testable.</h2>
+    <p>Integration (M6/M7) runs alongside the first video milestones, so the "task can be triggered" check can pass from M2 onward.</p>
+  </div>
+  <div class="road__list" id="roadList"><div class="road__line"><i id="roadFill"></i></div></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__brand"><span class="brand__mark"><svg viewBox="0 0 64 64"><path d="M14 42 L28 22 L38 36 L50 20"/></svg></span> TaskPath Academy · concept demo</div>
+  <p>A concept demo made for project discussion. All accounts, balances and ledger rows are mock data stored in your browser only. Reward values are illustrative. <b>Rewards depend on each member's own activity and platform rules; earnings are never guaranteed.</b></p>
+  <p class="foot__credits">Sample footage: Mixkit (free licence) · Photos: Unsplash · Music: Mixkit · 3D: three.js · Motion: GSAP</p>
+</footer>
+
+<div class="modal" id="taskModal" aria-hidden="true">
+  <div class="modal__card">
+    <button class="modal__x" data-close aria-label="Close">×</button>
+    <div class="modal__head">
+      <span class="chip chip--em" id="tmType">task</span>
+      <h3 id="tmTitle">Complete task</h3>
+      <p id="tmNote"></p>
+    </div>
+    <form id="tmForm"></form>
+    <div class="modal__meta" id="tmMeta"></div>
+    <div class="modal__res" id="tmRes"></div>
+    <div class="modal__actions">
+      <button class="btn btn--primary" id="tmSubmit"><svg><use href="#i-bolt"/></svg>Submit task</button>
+      <button class="btn btn--ghost" id="tmRetry" disabled title="Sends the exact same request again">Send same request again</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+<script type="module" src="js/hero3d.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+1
+00:00:03,200 --> 00:00:06,800
+Welcome to the members-only trends module.
+
+2
+00:00:06,900 --> 00:00:10,400
+Start by opening Trends and browsing today’s searches.
+
+3
+00:00:10,500 --> 00:00:14,000
+Look for topics that are rising, not only popular.
+
+4
+00:00:14,100 --> 00:00:17,600
+Filter by region — trends differ from country to country.
+
+5
+00:00:17,700 --> 00:00:21,200
+Check whether the topic fits content you can genuinely create.
+
+6
+00:00:21,300 --> 00:00:24,800
+Avoid sensitive, misleading or copyrighted topics.
+
+7
+00:00:24,900 --> 00:00:28,400
+Save up to three topics to your shortlist.
+
+8
+00:00:28,500 --> 00:00:32,000
+Next lesson: pick one topic and receive a topic_id.
+
+9
+00:00:32,100 --> 00:00:35,600
+Every trend short link you create later links back to that topic_id.
+
+10
+00:00:35,700 --> 00:00:39,200
+That is how the system connects topics, cards and links.
+
+11
+00:00:39,300 --> 00:00:42,800
+Results vary. Traffic and revenue are never guaranteed.
+
+12
+00:00:43,200 --> 00:00:47,800
+Tap “Go Complete Task” — task type: trend_review.
