@@ -591,7 +591,7 @@
 
   const ring = $('#ring'), stage = $('#ringStage');
   const small = matchMedia('(max-width:640px)').matches;
-  const N = MODULES.length, R = small ? 360 : 520;
+  const N = MODULES.length, R = small ? 360 : 620;
   ring.innerHTML = MODULES.map((m, i) => `<div class="reel ${m.paid ? 'reel--paid' : ''}" data-i="${i}" data-open="${m.episodes[0].id}" style="transform:rotateY(${(360 / N) * i}deg) translateZ(${R}px)">
     ${small ? `<img src="assets/poster/${m.clip}.jpg" alt="" loading="lazy">` : `<video muted loop playsinline preload="none" poster="assets/poster/${m.clip}.jpg" src="assets/video/${m.clip}.mp4"></video>`}
     <div class="reel__lbl"><span>${m.code} · ${m.episodes.length} eps${m.paid ? ' · paid' : ''}</span><b>${esc(m.title)}</b></div></div>`).join('');

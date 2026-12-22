@@ -171,10 +171,10 @@ h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4.6vw,60px);l
 
 /* ---------- 3D film ring */
 .films{overflow:hidden}
-.ring-stage{position:relative;height:440px;perspective:1500px;cursor:grab;touch-action:pan-y;user-select:none}
+.ring-stage{position:relative;height:420px;margin-top:-30px;perspective:1700px;cursor:grab;touch-action:pan-y;user-select:none}
 .ring-stage:active{cursor:grabbing}
-.ring{position:absolute;left:50%;top:44%;width:0;height:0;transform-style:preserve-3d}
-.reel{position:absolute;width:300px;height:184px;margin:-92px 0 0 -150px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line2);
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.reel{position:absolute;width:360px;height:220px;margin:-110px 0 0 -180px;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line2);
   box-shadow:0 30px 60px -25px rgba(0,0,0,.9);backface-visibility:hidden;transition:border-color .3s,box-shadow .3s}
 .reel:hover{border-color:var(--em);box-shadow:0 0 50px -10px rgba(34,227,165,.6)}
 .reel video,.reel img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1) brightness(.85)}
